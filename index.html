@@ -5,34 +5,34 @@
 <canvas id="c"></canvas>
 <div id="rot" class="ov">📱 Rotate your phone to landscape</div>
 <div id="nomob" class="ov" hidden>Huss Valley is mobile only.<br>Open it on a phone.</div>
-<div id="auth" class="ov scr"><div class="card"><h1>HUSS VALLEY</h1><input id="u" placeholder="Username" maxlength="14" autocapitalize="off"><input id="p" type="password" placeholder="Password"><div class="row"><button id="bLogin">Login</button><button id="bSign">Sign up</button></div><small id="aMsg"></small></div></div>
+<div id="auth" class="ov scr"><div class="card auth"><div class="logo big">HUSS VALLEY</div><small>Run • Chase • Survive</small><input id="u" placeholder="Username" maxlength="14" autocapitalize="off"><input id="p" type="password" placeholder="Password"><div class="row"><button id="bLogin" class="pri">Login</button><button id="bSign">Sign up</button></div><small id="aMsg" class="err"></small></div></div>
 <div id="menu" class="ov scr" hidden>
-<div class="top"><b id="mName"></b><span id="mLv"></span><div class="xp"><i id="xpb"></i></div><span id="mCoin"></span><button id="bOut" class="sm">Logout</button></div>
+<div class="top"><div class="logo">HUSS VALLEY</div><div class="who"><b id="mName"></b><span id="mLv" class="pill"></span><div class="xp"><i id="xpb"></i></div></div><span id="mCoin" class="pill gold"></span><button id="bOut" class="sm">Logout</button></div>
 <div class="grid">
-<div class="card"><h3>Match setup</h3>
+<div class="card"><h3>⚙ Match setup</h3>
 <label>Teams <select id="size"></select></label>
 <label>Map <select id="theme"><option value="0">Valley</option><option value="1">Snow Mountain</option><option value="2">Desert</option><option value="3">Dark Forest</option></select></label>
 <label>Role <select id="role"><option value="R">Runner</option><option value="C">Chaser</option><option value="X">Random</option></select></label>
 <small>1v10 = 1 Chaser vs 10 Runners</small></div>
-<div class="card"><h3>Play</h3>
-<button id="bFind">🔎 Find Online Match</button>
+<div class="card"><h3>🎮 Play</h3>
+<button id="bFind" class="pri">🔎 Find Online Match</button>
 <button id="bBots">🤖 Bots Match</button>
 <button id="bCreate">👥 Create Friend Room</button>
 <div class="row"><input id="code" placeholder="Room code" maxlength="5" autocapitalize="characters"><button id="bJoin">Join</button></div></div>
-<div class="card"><h3>Profile & settings</h3><small id="stats"></small>
-<label>Look sensitivity <input id="sens" type="range" min=".4" max="2.5" step=".1"></label>
+<div class="card"><h3>👤 Profile</h3><small id="stats"></small>
+<label>Look speed <input id="sens" type="range" min=".4" max="2.5" step=".1"></label>
 <label>Graphics <select id="qual"><option value="1">Low (fast)</option><option value="2">High</option></select></label></div>
 </div></div>
-<div id="lobby" class="ov" hidden><div class="card"><h2 id="lT"></h2><div id="lL"></div><div class="row"><button id="bStart">▶ Start (bots fill empty slots)</button><button id="bLeave">Leave</button></div></div></div>
-<div id="res" class="ov" hidden><div class="card"><h1 id="rT"></h1><p id="rX"></p><button id="bBack">Back to menu</button></div></div>
+<div id="lobby" class="ov" hidden><div class="card"><h2 id="lT"></h2><div id="lL"></div><div class="row"><button id="bStart" class="pri">▶ Start (bots fill empty slots)</button><button id="bLeave">Leave</button></div></div></div>
+<div id="res" class="ov" hidden><div class="card"><h1 id="rT"></h1><p id="rX"></p><button id="bBack" class="pri">Back to menu</button></div></div>
 <div id="hud" hidden>
 <div id="hT"></div><div id="hI"></div><div id="hMsg"></div>
-<canvas id="mm" width="90" height="90"></canvas>
+<canvas id="mm" width="60" height="93"></canvas>
 <div id="stamw"><i id="stam"></i></div>
 <div id="jb"><div id="jk"></div></div>
-<button class="btn" id="bJ">⤒<br><small>Jump</small></button>
-<button class="btn" id="bD">⚡<br><small>Dash</small></button>
-<button class="btn" id="bS">💨<br><small>Sprint</small></button>
+<button class="btn" id="bJ">⤒<small>Jump</small></button>
+<button class="btn" id="bD">⚡<small>Dash</small></button>
+<button class="btn" id="bS">💨<small>Sprint</small></button>
 <button class="btn sq" id="bZi">＋</button><button class="btn sq" id="bZo">－</button>
 <button class="btn sq" id="bX">✕</button>
 </div>
