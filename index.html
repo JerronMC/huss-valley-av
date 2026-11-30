@@ -1,92 +1,31 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>Huss Valley</title></head><body>
+<meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>Huss Valley</title></head><body class="inmenu">
 <canvas id="c"></canvas>
-<div id="rot" class="ov">📱 Rotate your phone to landscape</div>
+<div id="rot" class="ov">Rotate your phone to landscape</div>
 <div id="nomob" class="ov" hidden>Huss Valley is mobile only.<br>Open it on a phone.</div>
-
-<!-- Auth -->
-<div id="auth" class="ov scr"><div class="card auth"><div class="logo big">HUSS VALLEY</div><small>Run • Chase • Survive</small><input id="u" placeholder="Username" maxlength="14" autocapitalize="off"><input id="p" type="password" placeholder="Password"><div class="row"><button id="bLogin" class="pri">Login</button><button id="bSign">Sign up</button></div><small id="aMsg" class="err"></small></div></div>
-
-<!-- Main Menu -->
-<div id="menu" class="ov scr" hidden>
-<div class="top"><div class="logo">HUSS VALLEY</div><div class="who"><b id="mName"></b><span id="mLv" class="pill"></span><div class="xp"><i id="xpb"></i></div></div><div class="row" style="gap:4px;"><span id="mCoin" class="pill gold"></span><span id="mGem" class="pill" style="color:#38bdf8;">💎 0</span><span id="mDiam" class="pill" style="color:#ec4899;">🔷 0</span></div><button id="bOut" class="sm">Logout</button></div>
-<div class="grid">
-<div class="card"><h3>⚙ Match setup</h3>
-<label>Teams <select id="size"></select></label>
-<label>Map <select id="theme">
-<option value="0">Valley</option><option value="1">Snow Mountain</option><option value="2">Desert</option><option value="3">Dark Forest</option>
-<option value="4">Cyber Neon</option><option value="5">Volcano Inferno</option><option value="6">Ancient Ruins</option><option value="7">Crystal Caves</option><option value="8">Sky Islands</option>
-</select></label>
-<label>Role <select id="role"><option value="R">Runner</option><option value="C">Chaser</option><option value="X">Random</option></select></label>
-<small>Gamemodes & Dynamic Events active</small></div>
-<div class="card"><h3>🎮 Play</h3>
-<button id="bFind" class="pri">🔎 Find Online Match</button>
-<button id="bBots">🤖 Bots Match</button>
-<button id="bCreate">👥 Create Room</button>
-<div class="row"><input id="code" placeholder="Room code" maxlength="5" autocapitalize="characters"><button id="bJoin">Join</button></div>
-<button id="bMenuChat" style="background:#1e3a8a;">💬 Global / Room Chat</button></div>
-<div class="card"><h3>🛍 Hub & Tools</h3>
-<div class="row"><button id="bShopBtn" style="background:#eab308;color:#000;">🛒 Shop</button><button id="bProfBtn" style="background:#8b5cf6;">👤 Edit Profile</button></div>
-<div class="row"><button id="bMissBtn" style="background:#059669;">📋 Missions</button><button id="bLeadBtn" style="background:#d97706;">🏆 Leaderboards</button></div>
-<div class="row"><button id="bStreamBtn" style="background:#dc2626;">🔴 Live Stream</button><button id="bAudioBtn" style="background:#475569;">🎵 Audio Library</button></div>
-<button id="bAdminBtn" style="background:#b91c1c;display:none;">🛡 Admin Panel</button>
-<label>Graphics <select id="qual"><option value="1">Low (fast)</option><option value="2">High</option></select></label></div>
-</div></div>
-
-<!-- Lobby -->
-<div id="lobby" class="ov" hidden><div class="card"><h2 id="lT"></h2><div id="lL"></div><div class="row"><button id="bReady" class="pri">✅ Ready Up</button><button id="bStart" class="pri" hidden>▶ Start Match</button><button id="bLeave">Leave</button></div></div></div>
-
-<!-- Shop Modal -->
-<div id="shopModal" class="ov" hidden><div class="card" style="width:340px;"><h2>🛒 Huss Shop</h2><div id="shopList" style="max-height:220px;overflow-y:auto;text-align:left;"></div><button id="bCloseShop" class="pri">Close</button></div></div>
-
-<!-- Profile Modal -->
-<div id="profModal" class="ov" hidden><div class="card" style="width:300px;"><h2>👤 Edit Profile</h2><label>Avatar / Name <input id="pNameInput" maxlength="14"></label><label>PFP Emoji <select id="pfpSel"><option value="👤">👤</option><option value="🦊">🦊</option><option value="🤖">🤖</option><option value="👑">👑</option><option value="🐱">🐱</option><option value="⚡">⚡</option></select></label><button id="bSaveProf" class="pri">Save Profile</button><button id="bCloseProf">Cancel</button></div></div>
-
-<!-- Missions Modal -->
-<div id="missModal" class="ov" hidden><div class="card" style="width:320px;"><h2>📋 Missions</h2><div id="missList" style="text-align:left;"></div><button id="bCloseMiss" class="pri">Close</button></div></div>
-
-<!-- Leaderboards Modal -->
-<div id="leadModal" class="ov" hidden><div class="card" style="width:320px;"><h2>🏆 Leaderboard</h2><div id="leadList" style="max-height:220px;overflow-y:auto;text-align:left;"></div><button id="bCloseLead" class="pri">Close</button></div></div>
-
-<!-- Chat Modal -->
-<div id="chatModal" class="ov" hidden><div class="card" style="width:340px;"><h2>💬 Chat Hub</h2><div id="chatMsgs" style="height:180px;background:#0c1428;border-radius:8px;padding:6px;overflow-y:auto;text-align:left;font-size:12px;"></div><div class="row"><input id="chatInput" placeholder="Type message..."><button id="bSendChat" class="pri">Send</button></div><button id="bCloseChat">Close</button></div></div>
-
-<!-- Audio Library Modal -->
-<div id="audioModal" class="ov" hidden><div class="card" style="width:320px;"><h2>🎵 Audio Library</h2><div style="text-align:left;display:flex;flex-direction:column;gap:6px;"><button id="trk1">Track 1: Valley Synth</button><button id="trk2">Track 2: Cyber Beat</button><button id="trk3">Track 3: Chill Lofi</button><button id="trkOff" style="background:#dc2626;">Stop Music</button></div><button id="bCloseAudio" class="pri">Close</button></div></div>
-
-<!-- Live Stream Modal -->
-<div id="streamModal" class="ov" hidden><div class="card" style="width:320px;"><h2>🔴 Live Stream Simulator</h2><p style="font-size:12px;opacity:0.8;">Broadcast your gameplay live to virtual viewers!</p><div id="streamChat" style="height:140px;background:#0c1428;border-radius:8px;padding:6px;overflow-y:auto;text-align:left;font-size:11px;"></div><button id="bToggleStream" class="pri">Start Streaming</button><button id="bCloseStream">Close</button></div></div>
-
-<!-- Admin Panel Modal -->
-<div id="adminModal" class="ov" hidden><div class="card" style="width:350px;"><h2>🛡 Admin Panel</h2><div style="text-align:left;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;"><label>Trigger Event <select id="adminEv"><option value="none">None</option><option value="rain">Rain</option><option value="radioactive">Radioactive</option><option value="night">Night</option><option value="blood">Blood Night</option></select></label><div class="row"><select id="adminCur"><option value="coins">Coins</option><option value="gems">Gems</option><option value="diamonds">Diamonds</option></select><input id="adminAmt" type="number" value="1000" placeholder="Amount"></div><button id="bAdminGive">Give Currency (Everyone)</button><div class="row"><select id="adminDisc"><option value="0">0%</option><option value="25">25%</option><option value="50">50%</option><option value="100">100% Free</option></select><button id="bAdminDisc">Set Shop Discount</button></div><button id="bAdminVip" style="background:#eab308;color:#000;">Give VIP to Everyone</button></div><button id="bCloseAdmin" class="pri">Close</button></div></div>
-
-<!-- Find People Modal -->
-<div id="findModal" class="ov" hidden><div class="card" style="width:320px;"><h2>👥 Find People & Friends</h2><input id="searchUser" placeholder="Search username..."><div id="findList" style="max-height:160px;overflow-y:auto;text-align:left;"></div><button id="bCloseFind" class="pri">Close</button></div></div>
-
-<!-- Results Screen -->
+<div id="auth" class="ov scr"><div class="card auth"><div class="logo big">HUSS VALLEY</div><small>Run &bull; Chase &bull; Survive</small><input id="u" placeholder="Username" maxlength="14" autocapitalize="off"><input id="p" type="password" placeholder="Password"><div class="row2"><button id="bLogin" class="pri">Login</button><button id="bSign">Sign up</button></div><small id="aMsg" class="err"></small></div></div>
+<div id="menu" class="scr" hidden><div class="mbg"></div>
+<div class="topbar"><div class="logo">HUSS VALLEY</div><div id="mTop" class="mtop"></div></div>
+<div class="body"><nav id="nav"></nav><main id="pnl" class="scroll"></main></div></div>
+<div id="lobby" class="ov lob" hidden><div class="lcard"><h2 id="lT"></h2><div id="lL"></div><small id="lH"></small><div class="row2"><button id="bReady" class="pri" hidden>Ready</button><button id="bStart" class="pri" hidden>Start</button><button id="bLeave">Leave</button></div></div></div>
 <div id="res" class="ov" hidden><div class="card"><h1 id="rT"></h1><p id="rX"></p><button id="bBack" class="pri">Back to menu</button></div></div>
-
-<!-- HUD -->
 <div id="hud" hidden>
-<div id="hT"></div><div id="hI"></div><div id="hMsg"></div>
-<canvas id="mm" width="60" height="93"></canvas>
-<div id="stamw"><i id="stam"></i></div>
+<div id="hTop"><div id="hT"></div><div id="hI"></div><div id="hP"></div></div><div id="hMsg"></div><div id="evb" class="badge" hidden></div><div id="lvb" class="badge live" hidden></div>
+<div class="ui" id="mmw"><canvas id="mm"></canvas><div id="stamw"><i id="stam"></i></div></div>
+<div class="topr ui"><button class="btn sq" id="bPause" data-ic="pause"></button><button class="btn sq" id="bChat" data-ic="chat"></button><button class="btn sq" id="bEm" data-ic="smile"></button><button class="btn sq" id="bSL" data-ic="lock"></button></div>
+<div id="hfeed"></div><div id="hchat"></div><div id="xh" hidden></div>
+<div id="emw" class="ui" hidden><button id="em0">Wave</button><button id="em1">Dance</button><button id="em2">Cheer</button></div>
+<div id="chatp" class="ui" hidden><div id="chl" class="scroll"></div><div class="row2"><input id="chi" maxlength="80" placeholder="Match chat"><button id="chs" class="pri" data-ic="send"></button></div></div>
+<div id="rvb" class="ui" hidden><small id="rvt"></small><div class="xp"><i id="rvi"></i></div></div>
+<div id="dnov" hidden><b id="dnt"></b><small>Stay alive - a teammate can revive you</small></div>
+<div id="hspec" class="ui" hidden><button class="btn sq" id="bSpL" data-ic="arrow" style="transform:scaleX(-1)"></button><span><b id="hspn"></b><small id="hvw"></small></span><button class="btn sq" id="bSpR" data-ic="arrow"></button><button class="btn sq" id="bSpX" data-ic="out"></button></div>
 <div id="jb"><div id="jk"></div></div>
-<button class="btn" id="bJ">⤒<small>Jump</small></button>
-<button class="btn" id="bD">⚡<small>Ability</small></button>
-<button class="btn" id="bS">💨<small>ShiftLock</small></button>
-<button class="btn sq" id="bPause" style="left:12px;top:12px;position:absolute;">⏸</button>
-<button class="btn sq" id="bInvBtn" style="left:56px;top:12px;position:absolute;">🎁</button>
-<button class="btn sq" id="bCtsBtn" style="left:100px;top:12px;position:absolute;">🎨</button>
-<button class="btn sq" id="bX">✕</button>
+<div class="acts"><button class="btn big" id="bDash" data-ic="bolt" data-s="34"><small>Dash</small></button><button class="btn big" id="bAtk" data-ic="knife" data-s="34" hidden><small>Attack</small></button><button class="btn big" id="bCth" data-ic="slash" data-s="34" hidden><small>Catch</small></button><button class="btn" id="bSpr" data-ic="bolt"><small>Sprint</small></button></div>
 </div>
-
-<!-- Pause Modal In-Game -->
-<div id="pauseModal" class="ov" hidden><div class="card"><h2>Paused</h2><button id="bResGame" class="pri">Resume</button><button id="bLeaveGame" style="background:#dc2626;">Leave Match</button></div></div>
-
+<div id="pause" class="ov ui" hidden><div class="card"><h2>Paused</h2><small id="pNote"></small><label>Look sensitivity <input id="pSens" type="range" min=".4" max="2.5" step=".1"></label><label>Music <input id="pMus" type="range" min="0" max="1" step=".05"></label><div class="row2"><button id="bRes" class="pri">Resume</button><button id="pLive"></button><button id="bQuit">Leave match</button></div></div></div>
+<div id="modal" class="ov ui" hidden></div><div id="toasts"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
-<script src="game.js"></script></body></html>
-  
+<script src="core.js"></script><script src="game.js"></script><script src="ui.js"></script></body></html>
