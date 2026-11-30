@@ -2,7 +2,7 @@
 // ===== HUSS VALLEY v3 - menu, social hub (PeerJS), shop, missions, admin =====
 let PS={size:'3v3',role:'R',theme:0,ev:'none'},selMode='classic',tab='play',hub=null,hubConn=null,online=[],liveL=[],hostL=[],vcL=[],gchat=[],hubTries=0,chatTab='global',dmWith=null,found=null;
 const show=id=>{['auth','menu','lobby','res'].forEach(k=>$(k).hidden=k!==id);$('hud').hidden=id!==null;if(id!==null)$('hud').hidden=true;else $('hud').hidden=false;document.body.classList.toggle('inmenu',id=='menu'||id=='auth')};
-function fs(){try{const e=document.documentElement;if(!document.fullscreenElement){const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}
+function fs(){if(window.BAN8)return;try{const e=document.documentElement;if(!document.fullscreenElement){const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}
 addEventListener('click',fs);addEventListener('touchend',fs);addEventListener('click',e=>{if(e.target.closest('button'))sfx('click')});
 const price=p=>Math.max(0,Math.round(p*(1-(me.disc||0)/100)));
 const cur=(c,n)=>'<span class="cu">'+ic(CU[c],16)+n+'</span>';

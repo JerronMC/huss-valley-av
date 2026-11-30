@@ -80,3 +80,5 @@ main,.scroll{scroll-behavior:auto;overflow-anchor:none}
 #ban7{position:fixed;inset:0;z-index:9999;background:rgba(5,9,18,.96);display:flex;align-items:center;justify-content:center;text-align:center}#ban7[hidden]{display:none}#ban7 .card{max-width:340px}
 #x7fps{position:fixed;left:6px;top:4px;z-index:200;font:700 11px system-ui;color:#fde047;text-shadow:0 1px 2px #000;pointer-events:none;display:none}
 details.set7{border-top:1px solid var(--ln);padding:4px 0}details.set7 summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--tx)}details.set7 label{padding:4px 0}details.set7 .qa{margin:4px 0}
+
+#ban7{overflow:auto;align-items:flex-start!important;padding:12px}#ban7 .card{margin:auto!important;max-height:none}

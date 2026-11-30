@@ -16,3 +16,4 @@ Bans reach a player when they are online (the first player online hosts the hub)
 
 Update 8: Code Redeem (expiration in seconds/minutes/hours/days/months/years) (Play tab) and Admin Code Create (Admin tab): pick rewards (gems, diamonds, coins, discount, levels, XP, VIP, Premium), expiration (never/1 day/1 month/1 year) and a message. Codes sync over the hub like bans. Each account can use a code once. Added Log out button (Settings and ban screen). Upload u8.js too.
 Fix: after Log out the login screen is reachable (so an admin can log in and unban). Non-admin accounts on a banned phone are still blocked until the ban ends or an admin unbans.
+Fix: when banned, fullscreen and landscape lock are released and the ban card scrolls so the Log out button is always reachable.
