@@ -1,5 +1,5 @@
 'use strict';
-// ===== HUSS VALLEY Update 5: reports, voice chat, duel results, extras =====
+// ===== HUSS VALLEY Update 6 base (from Update 5): reports, voice chat, duel results, extras =====
 db.inbox=db.inbox||[];
 const RK={player:'Player report',bug:'Bug report',idea:'Suggestion'};
 const RR={player:['Cheating or exploiting','Harassment or bad language','Inappropriate name or profile','Spamming','Team griefing','Other'],bug:['Crash or freeze','Lag or connection','Controls or UI','Gameplay glitch','Voice chat','Other'],idea:['New game mode','New map','UI or controls','Shop or items','Other']};
