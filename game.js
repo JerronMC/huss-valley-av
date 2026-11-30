@@ -136,7 +136,7 @@ function setTeam(p,t){p.team=t;if(p.obj)act.remove(p.obj);p.obj=mkChar(t=='R'?0x
 function feed(t){if(!G)return;const d=E('div','fd',t);$('hfeed').appendChild(d);while($('hfeed').children.length>4)$('hfeed').firstChild.remove();setTimeout(()=>d.remove(),5000)}
 function evt(t){feed(t);if(G&&G.host)bc({t:'ev',m:t})}
 function caught(r,c){c.catches++;sfx('hit');if(r.id==G.lid||c.id==G.lid){CM.sh=.9;}
-if(G.M.infect){evt(esc(c.name)+' infected '+esc(r.name));setTeam(r,'C');r.inv=1.5;r.ds=null;r.pos.z=Math.max(-ZN+1,Math.min(ZN-1,r.pos.z))}else{r.k='d';r.dn=G.M.dn||20;r.rv=0;r.ds=null;r.vx=r.vz=0;evt(esc(c.name)+' caught '+esc(r.name))}}
+if(G.M.infect){evt(esc(c.name)+' infected '+esc(r.name));setTeam(r,'C');r.inv=1.5;r.ds=null;r.pos.z=Math.max(-ZN+1,Math.min(ZN-1,r.pos.z))}else{r.k='d';r.dn=G.M.dn||20;r.rv=0;r.ds=null;r.vx=r.vz=0;evt(esc(c.name)+' caught '+esc(r.name));if(G.M.duel&&G.host)endM('C')}}
 function ai(p,dt,pl){if(p.k!='a')return;const C=p.team=='C',run=pl.filter(q=>q.team=='R'&&q.k=='a'),ch=pl.filter(q=>q.team=='C');p.ps=p.atk>0?5:p.cth>0?6:0;
 if(C&&G.cd>0)return;let tx=0,tz=0,sp=((C?8.3:8.9)+p.jit*.5)*(G.M.spd||1)*BDM()*(p.stn>0?.3:1);if(C&&G.ev=='blood')sp*=G.M.csp||1.1;
 if(C){let b=null,bs=1e9;for(const r of run){if(Math.abs(r.pos.z)>ZN+1)continue;const d=Math.hypot(r.pos.x-p.pos.x,r.pos.z-p.pos.z)+(G.tk[r.id]||0)*9;if(d<bs){bs=d;b=r}}

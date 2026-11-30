@@ -44,12 +44,12 @@ const m=P.querySelector('.modes');m?m.after(c):P.appendChild(c);$('fill').value=
 // ---- social ----
 function viewProfile(n){const e=everyone().find(x=>x.n.toLowerCase()==n.toLowerCase());if(!e)return;const u=e.u||{},x=e.ex||{},fers=u.fers?u.fers.length:(x.fers||0),fol=u.fol?u.fol.length:(x.fol||0),lk=u.likes!=null?u.likes:(x.likes||0),m=$('modal');
 const fo=()=>me.fol.includes(e.n);m.hidden=false;
-m.innerHTML='<div class="card"><div class="prow">'+pfp(u.av?u:{av:e.av},64)+'<div><b>'+esc(e.n)+(isAdm(e.n)?' (Admin)':'')+'</b><small>Lv '+lvl(e.xp||0)+(u.ttl?' - '+esc(u.ttl):'')+(e.on?' - online':'')+'</small><small>'+esc(u.bio||'')+'</small></div></div><div class="stats4"><span><b>'+fers+'</b>Followers</span><span><b>'+fol+'</b>Following</span><span><b>'+lk+'</b>Likes</span><span><b>'+(e.w||0)+'</b>Wins</span></div><div class="row2"><button id="vf" class="pri"></button><button id="vl"></button><button id="vx">Close</button></div></div>';
+m.innerHTML='<div class="card"><div class="prow">'+pfp(u.av?u:{av:e.av},64)+'<div><b>'+esc(e.n)+(isAdm(e.n)?' (Admin)':'')+'</b><small>Lv '+lvl(e.xp||0)+(u.ttl?' - '+esc(u.ttl):'')+(e.on?' - online':'')+'</small><small>'+esc(u.bio||'')+'</small></div></div><div class="stats4"><span><b>'+fers+'</b>Followers</span><span><b>'+fol+'</b>Following</span><span><b>'+lk+'</b>Likes</span><span><b>'+(e.w||0)+'</b>Wins</span></div><div class="row2"><button id="vf" class="pri"></button><button id="vl"></button><button id="vd">Duel</button><button id="vr">Report</button><button id="vx">Close</button></div></div>';
 const up=()=>{$('vf').textContent=fo()?'Following':'Follow';$('vl').textContent=me.lk.includes(e.n)?'Liked':'Like'};up();
 const loc=db.users[e.n];
 $('vf').onclick=()=>{const on=!fo();if(on)me.fol.push(e.n);else me.fol=me.fol.filter(z=>z!=e.n);if(loc){loc.fers=loc.fers||[];loc.fers=loc.fers.filter(z=>z!=me.name);if(on)loc.fers.push(me.name)}hubSend({t:'fol',to:e.n,on:on?1:0});sv();up()};
 $('vl').onclick=()=>{if(me.lk.includes(e.n))return;me.lk.push(e.n);if(loc)loc.likes=(loc.likes||0)+1;hubSend({t:'lik',to:e.n});sv();up();toast('Liked')};
-$('vx').onclick=()=>{m.hidden=true;m.innerHTML=''}}
+$('vr').onclick=()=>repForm('player',e.n);$('vd').onclick=()=>{m.hidden=true;m.innerHTML='';duel(e.n)};$('vx').onclick=()=>{m.hidden=true;m.innerHTML=''}}
 const _pPpl=pPpl;pPpl=function(P){_pPpl(P);P.addEventListener('click',ev=>{const n=ev.target.closest('.nm');if(n&&n.firstChild&&n.firstChild.textContent)viewProfile(n.firstChild.textContent.trim())});P.appendChild(E('small','','Tap a name to view their profile.'))};
 const TITLES=['Rookie','Speedster','Slayer','Ghost','Legend','Huss King'],TCOST=[0,800,1500,3000,6000,12000],NCOL=['#38bdf8','#f472b6','#facc15','#4ade80','#a78bfa','#fb923c'];
 const _pPro=pPro;pPro=function(P){_pPro(P);const c=E('div','card');

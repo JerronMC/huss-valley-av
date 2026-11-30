@@ -1,6 +1,6 @@
 'use strict';
 // ===== HUSS VALLEY v3 - menu, social hub (PeerJS), shop, missions, admin =====
-let PS={size:'3v3',role:'R',theme:0,ev:'none'},selMode='classic',tab='play',hub=null,hubConn=null,online=[],liveL=[],hostL=[],gchat=[],hubTries=0,chatTab='global',dmWith=null,found=null;
+let PS={size:'3v3',role:'R',theme:0,ev:'none'},selMode='classic',tab='play',hub=null,hubConn=null,online=[],liveL=[],hostL=[],vcL=[],gchat=[],hubTries=0,chatTab='global',dmWith=null,found=null;
 const show=id=>{['auth','menu','lobby','res'].forEach(k=>$(k).hidden=k!==id);$('hud').hidden=id!==null;if(id!==null)$('hud').hidden=true;else $('hud').hidden=false;document.body.classList.toggle('inmenu',id=='menu'||id=='auth')};
 function fs(){try{const e=document.documentElement;if(!document.fullscreenElement){const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}
 addEventListener('click',fs);addEventListener('touchend',fs);addEventListener('click',e=>{if(e.target.closest('button'))sfx('click')});
@@ -19,7 +19,7 @@ function menu(){show('menu');top_();tabGo(tab);if(me.dly!=new Date().toDateStrin
 function top_(){const l=lvl(me.xp),a=50*(l-1)**2,b=50*l*l;$('mTop').innerHTML=pfp(me,40)+'<div class="who"><b>'+esc(me.name)+(me.vip?' <i class="vip">VIP</i>':'')+(me.prem?' <i class="prm">PREMIUM</i>':'')+(isAdm(me.name)?' <i class="adm">ADMIN</i>':'')+'</b><div class="xp"><i style="width:'+(me.xp-a)/(b-a)*100+'%"></i></div></div><span class="pill">Lv '+l+'</span><span class="pill">'+ic('coin',16)+me.coins+'</span><span class="pill">'+ic('gem',16)+me.gems+'</span><span class="pill">'+ic('dia',16)+me.dia+'</span><button class="sm" id="bInv">'+ic('share',16)+' Invite</button>';$('bInv').onclick=invite}
 const TABS=[['play','play','Play'],['shop','shop','Shop'],['mis','target','Missions'],['lb','trophy','Ranks'],['ppl','users','People'],['chat','chat','Chat'],['live','live','Live'],['aud','music','Audio'],['pro','user','Profile'],['set','gear','Settings']];
 function tabGo(t){tab=t;const nav=TABS.slice();if(isAdm(me.name))nav.push(['adm','shield','Admin']);$('nav').innerHTML=nav.map(x=>'<button data-t="'+x[0]+'" class="'+(x[0]==t?'on':'')+'">'+ic(x[1],22)+'<span>'+x[2]+'</span></button>').join('');$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>tabGo(b.dataset.t));
-const P=$('pnl');P.innerHTML='';P.scrollTop=0;({play:pPlay,shop:pShop,mis:pMis,lb:pLb,ppl:pPpl,chat:pChat,live:pLive,aud:pAud,pro:pPro,set:pSet,adm:pAdm})[t](P)}
+const P=$('pnl');P.innerHTML='';P.scrollTop=0;({play:pPlay,shop:pShop,mis:pMis,lb:pLb,ppl:pPpl,chat:pChat,live:pLive,aud:pAud,pro:pPro,set:pSet,adm:pAdm,rep:pRep,vc:pVoice})[t](P)}
 function hdr(P,t,ico){P.appendChild(E('h2','',ic(ico,22)+' '+t))}
 function pPlay(P){hdr(P,'Play','play');const g=E('div','modes');MODES.forEach(m=>{const b=E('button','mode'+(m.id==selMode?' on':''),ic(m.ic,26)+'<b>'+m.n+'</b><small>'+m.d+'</small>');b.onclick=()=>{selMode=m.id;tabGo('play')};g.appendChild(b)});P.appendChild(g);
 const M=MODES.find(m=>m.id==selMode),c=E('div','card row2');c.innerHTML='<label>Teams <select id="size"></select></label><label>Map <select id="theme"></select></label><label>Role <select id="role"><option value="R">Runner</option><option value="C">Chaser</option><option value="X">Random</option></select></label><label>Event <select id="ev"></select></label>';P.appendChild(c);
@@ -111,16 +111,17 @@ setInterval(()=>{if(me&&hubOk())hubHi()},20000);
 function hubLoop(){setInterval(bcastWho,4000)}
 function toAll(m){onHub(m);users.forEach(v=>v.c&&v.c.open&&v.c.send(m))}
 function toUser(n,m){const u=[...users.values()].find(v=>v.u.n.toLowerCase()==String(n).toLowerCase());if(u&&u.c&&u.c.open)u.c.send(m);else if(me&&n.toLowerCase()==me.name.toLowerCase())onHub(m)}
-function bcastWho(){const l=[...users.values()].map(v=>v.u),lv=[...liveM.values()];toAll({t:'who',l,lv,hs:[...hostM.values()].filter(h=>Date.now()-h.ts<16000)})}
-const liveM=new Map(),hostM=new Map();
+function bcastWho(){const l=[...users.values()].map(v=>v.u),lv=[...liveM.values()];toAll({t:'who',l,lv,hs:[...hostM.values()].filter(h=>Date.now()-h.ts<16000),vc:[...vcM.values()].filter(v=>Date.now()-v.ts<16000)})}
+const liveM=new Map(),hostM=new Map(),vcM=new Map();
 function hubIn(c,m){if(!m||typeof m!='object')return;const n=String(m.n||'').slice(0,14);
 if(m.t=='hi'){users.set(n.toLowerCase(),{u:m.u,c:c.self?null:c});if(c.self)users.get(n.toLowerCase()).u=m.u;bcastWho()}
 else if(m.t=='g'){toAll({t:'g',n,m:String(m.m).slice(0,120),v:(users.get(n.toLowerCase())||{u:{}}).u.vip})}
-else if(m.t=='dm'||m.t=='fr'||m.t=='ref'||m.t=='inv'||m.t=='fol'||m.t=='lik'){m.from=n;toUser(m.to,m)}
+else if(m.t=='dm'||m.t=='fr'||m.t=='ref'||m.t=='inv'||m.t=='fol'||m.t=='lik'||m.t=='rep'||m.t=='rack'){m.from=n;toUser(m.to,m)}
 else if(m.t=='live'){if(m.on)liveM.set(n,{n,code:m.code,mode:m.mode,sp:m.sp});else liveM.delete(n);bcastWho()}
 else if(m.t=='host'){if(m.on)hostM.set(n,{n,code:m.code,mode:m.mode,cur:m.cur,max:m.max,fill:m.fill,ts:Date.now()});else hostM.delete(n);bcastWho()}
+else if(m.t=='vc'){if(m.on)vcM.set(n,{n,id:String(m.id).slice(0,60),room:String(m.room).slice(0,60),ts:Date.now()});else vcM.delete(n);bcastWho()}
 else if(m.t=='adm'){if(isAdm(n)){m.from=n;toAll(m)}}}
-function onHub(d){if(!me||!d)return;if(d.t=='who'){online=d.l||[];liveL=d.lv||[];hostL=d.hs||[];if(tab=='live'&&!$('menu').hidden&&0)tabGo('live')}
+function onHub(d){if(!me||!d)return;if(d.t=='who'){online=d.l||[];liveL=d.lv||[];hostL=d.hs||[];vcL=d.vc||[];if(tab=='live'&&!$('menu').hidden&&0)tabGo('live')}
 else if(d.t=='g'){gchat.push([d.n,d.m,d.v]);if(gchat.length>80)gchat.shift();if(chatRedraw&&tab=='chat'&&chatTab=='global')chatRedraw();if(d.n!=me.name)sfx('msg')}
 else if(d.t=='dm'){dmAdd(d.from,d.from,d.m);if(tab=='chat'&&chatTab=='dm')chatRedraw&&chatRedraw();toast(d.from+': '+d.m.slice(0,30))}
 else if(d.t=='fr'){if(!me.fr.includes(d.from)){me.fr.push(d.from);sv();toast(d.from+' added you')}}
