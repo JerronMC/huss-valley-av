@@ -8,7 +8,7 @@ db=db||{users:{}};db.users=db.users||{};db.set=Object.assign({sens:1,q:1,mus:.5,
 const sv=()=>{try{const s=JSON.stringify(db);localStorage.setItem('hv_db',s);localStorage.setItem('hv_db_bak',s)}catch(e){}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const hs=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return''+h};
-const ADMINS=['jerron','jimuel'],isAdm=n=>ADMINS.includes(String(n).toLowerCase());
+const ADMINS=['jerron'],isAdm=n=>ADMINS.includes(String(n).toLowerCase());
 const fixU=u=>{const d={pw:'',xp:0,coins:500,gems:20,dia:5,w:0,l:0,m:0,c:0,x:0,rv:0,bio:'',pic:null,av:{sk:0,sh:0,hat:0,au:0},own:['sk0','sk1','sk2','sh0','sh1','h0','a0'],fr:[],disc:0,vip:0,prem:0,mis:{},mc:{},mday:'',dly:'',streak:0,refd:{},pend:null,mute:0,fol:[],fers:[],likes:0,lk:[],up:{sp:0,st:0,dc:0},ttl:'',ncol:''};for(const k in d)if(u[k]===undefined)u[k]=d[k];return u};
 Object.values(db.users).forEach(fixU);
 const lvl=x=>Math.floor(Math.sqrt(x/50))+1;

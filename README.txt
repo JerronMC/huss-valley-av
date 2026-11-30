@@ -5,7 +5,7 @@ HUSS VALLEY v7 (Update 7) - deploy on GitHub Pages
 Needs internet (three.js + PeerJS from cdnjs). No Firebase / Supabase / own server.
 Accounts live in the phone's localStorage (2 copies) and are never auto-deleted or logged out. Settings > Copy backup moves one to another phone.
 Global chat, people list, live streams, invites and admin commands use a free PeerJS "hub" (the first player online hosts it).
-Admin accounts: Jerron, Jimuel.
+Admin accounts: Jerron.
 
 Update 4: fixed joystick, dash-only, host list (Live+Hosts tab), follow/like profiles, upgrades, titles, name colors, customize controls (Settings), 10 emotes + quick chat + speech bubbles, ping-based hitbox, bot difficulty, new modes/maps, Users-only and Bot Fight options, more admin tools. Live/host links use STUN+TURN so they work across different networks.
 
