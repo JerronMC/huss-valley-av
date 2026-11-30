@@ -82,3 +82,15 @@ main,.scroll{scroll-behavior:auto;overflow-anchor:none}
 details.set7{border-top:1px solid var(--ln);padding:4px 0}details.set7 summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--tx)}details.set7 label{padding:4px 0}details.set7 .qa{margin:4px 0}
 
 #ban7{overflow:auto;align-items:flex-start!important;padding:12px}#ban7 .card{margin:auto!important;max-height:none}
+
+/* ===== Update 9 ===== */
+input,select,textarea{touch-action:manipulation;-webkit-user-select:text!important;user-select:text!important}
+.acts{zoom:var(--tcs,1)}#bMic{zoom:var(--mic,1);transition:box-shadow .08s,opacity .2s}
+#ann9{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:99999;width:min(92vw,520px);pointer-events:none}
+.ann{position:relative;overflow:hidden;display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#0ea5e9);box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.18) inset;animation:annIn .45s cubic-bezier(.2,1.3,.4,1) both}
+.ann.w{background:linear-gradient(135deg,#b91c1c,#f97316)}.ann.e{background:linear-gradient(135deg,#7c3aed,#ec4899)}.ann.g{background:linear-gradient(135deg,#a16207,#facc15);color:#1c1300}
+.ann.out{animation:annOut .4s ease both}.ann .ai{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;animation:annPulse 1s infinite}
+.ann .at{display:flex;flex-direction:column;min-width:0}.ann .at small{opacity:.8;font-size:10px;letter-spacing:1.5px}.ann .at b{font-size:15px;line-height:1.25;word-break:break-word}
+.ann .ab{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.85);transform-origin:left;animation:annBar linear both}
+@keyframes annIn{from{transform:translateY(-120%) scale(.9);opacity:0}to{transform:none;opacity:1}}@keyframes annOut{to{transform:translateY(-120%);opacity:0}}
+@keyframes annPulse{50%{transform:scale(1.12)}}@keyframes annBar{to{transform:scaleX(0)}}

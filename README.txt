@@ -1,5 +1,5 @@
-HUSS VALLEY v7 (Update 7) - deploy on GitHub Pages
-1. Upload ALL files in this folder to the repo ROOT (index.html, style.css, core.js, game.js, ui.js, u4.js, u5.js, u6.js, u7.js, manifest.json).
+HUSS VALLEY v9 (Update 9) - deploy on GitHub Pages
+1. Upload ALL files in this folder to the repo ROOT (index.html, style.css, core.js, game.js, ui.js, u4.js, u5.js, u6.js, u7.js, u8.js, u9.js, manifest.json).
 2. Settings > Pages > Deploy from branch > main / root.
 3. Open https://USER.github.io/REPO/ on a phone (landscape). Tap once for fullscreen.
 Needs internet (three.js + PeerJS from cdnjs). No Firebase / Supabase / own server.
@@ -17,3 +17,10 @@ Bans reach a player when they are online (the first player online hosts the hub)
 Update 8: Code Redeem (expiration in seconds/minutes/hours/days/months/years) (Play tab) and Admin Code Create (Admin tab): pick rewards (gems, diamonds, coins, discount, levels, XP, VIP, Premium), expiration (never/1 day/1 month/1 year) and a message. Codes sync over the hub like bans. Each account can use a code once. Added Log out button (Settings and ban screen). Upload u8.js too.
 Fix: after Log out the login screen is reachable (so an admin can log in and unban). Non-admin accounts on a banned phone are still blocked until the ban ends or an admin unbans.
 Fix: when banned, fullscreen and landscape lock are released and the ban card scrolls so the Log out button is always reachable.
+
+Update 9 (u9.js - upload it too):
+Voice: your mic now goes through echo cancel + high-pass + noise gate so only your voice is sent (no game music/sfx/background). The mic icon glows green and pulses with your voice, dims when muted; size in Settings > Update 9.
+Fix: backspace/delete in all text boxes (fallback handler). Fix: Code Redeem auto-connects to the hub and retries 3x instead of "server did not answer".
+Announce: animated banner with queue, sound, progress bar. Use: announce text | announce !w text (warning) | !e (event) | !g (gold).
+Rematch + New game buttons on the result card for solo/bot matches. Profile picture (small thumbnail) and name color now reach other players via the hub.
+Admin terminal: clear, help, history, users, codes, time, uptime. Settings: touch button size, vibration. 16 new shop skins/shirts, 5 new modes.
