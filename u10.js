@@ -27,11 +27,11 @@ if(pb){confetti();try{sfx('win')}catch(e){}}};
 $('bRt10').onclick=()=>{if(!G||!G.cfg)return;const c=G.cfg;$('res').hidden=true;try{startGame(c,true,false)}catch(e){leave()}};
 new MutationObserver(()=>{r.hidden=!(G&&G.M&&G.M.rec)||$('res').hidden}).observe($('res'),{attributes:true,attributeFilter:['hidden']})})();
 const _hs=hubSend;hubSend=function(m){if(m&&m.t=='hi'&&m.u&&me)m.u.rt=me.rt||0;return _hs.apply(this,arguments)};
-function lbRows(){return everyone().map(e=>({n:e.n,u:e.u,e,rt:(e.u&&e.u.rt)||(e.ex&&e.ex.rt)||0})).filter(r=>r.rt>0).sort((a,b)=>a.rt-b.rt)}
+function lbRows(){const m={};everyone().forEach(e=>{const rt=(e.u&&e.u.rt)||(e.ex&&e.ex.rt)||0;if(rt>0)m[e.n.toLowerCase()]={n:e.n,u:e.u,e,rt}});if(me&&me.rt>0)m[me.name.toLowerCase()]={n:me.name,u:me,e:{n:me.name,av:me.av,on:1},rt:me.rt};return Object.values(m).sort((a,b)=>a.rt-b.rt)}
 const _pLb=pLb;pLb=function(P){
 if(lbK!='rec'){_pLb(P);const t=P.querySelector('.tabs');if(t){const b=E('button','','Speed Record');b.onclick=()=>{lbK='rec';tabGo('lb')};t.appendChild(b)}return}
 hdr(P,'Leaderboards','trophy');const t=E('div','tabs');[['xp','Level'],['w','Wins'],['c','Catches'],['x','Finishes'],['rec','Speed Record']].forEach(([k,n])=>{const b=E('button',k==lbK?'on':'',n);b.onclick=()=>{lbK=k;tabGo('lb')};t.appendChild(b)});P.appendChild(t);
-const rows=lbRows();if(!rows.length)P.appendChild(E('small','','No times yet. Play Speed Record in the Play tab.'));
+const rows=lbRows();P.appendChild(E('small','','Your best: '+(me.rt?fmt(me.rt):'none yet')));if(!rows.length)P.appendChild(E('small','','No times yet. Play Speed Record in the Play tab.'));
 rows.slice(0,50).forEach((r,i)=>P.appendChild(E('div','card rowl','<b class="rk">'+(i<3?['1st','2nd','3rd'][i]:i+1)+'</b>'+pfp(r.u||{av:r.e.av,pic:r.e.ex&&r.e.ex.pic},34)+'<span class="nm">'+esc(r.n)+(r.e.on?' <i class="dot"></i>':'')+'</span><b style="color:'+(i==0?'#fde047':'inherit')+'">'+fmt(r.rt)+'</b>')));
 P.appendChild(E('small','','Fastest finish time per player. Shows accounts on this device and players online.'))};
 
