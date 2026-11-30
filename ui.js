@@ -9,7 +9,7 @@ const cur=(c,n)=>'<span class="cu">'+ic(CU[c],16)+n+'</span>';
 // ---------- auth ----------
 const REF=new URLSearchParams(location.search).get('ref');
 function authGo(sg){const u=$('u').value.trim(),p=$('p').value,m=t=>$('aMsg').textContent=t;if(u.length<3||p.length<3)return m('Min 3 characters');
-if(sg){if(Object.keys(db.users).some(k=>k.toLowerCase()==u.toLowerCase()))return m('Name already taken');db.users[u]=fixU({pw:hs(p)});if(REF&&REF.toLowerCase()!=u.toLowerCase())db.users[u].pend=REF}else{const k=Object.keys(db.users).find(k=>k.toLowerCase()==u.toLowerCase());if(!k||db.users[k].pw!==hs(p))return m('Wrong username or password');return fin_(k)}fin_(u)}
+if(sg){if(Object.keys(db.users).some(k=>k.toLowerCase()==u.toLowerCase()))return m('Name already taken');db.users[u]=fixU({pw:hs(p),eco0:Date.now()});if(REF&&REF.toLowerCase()!=u.toLowerCase())db.users[u].pend=REF}else{const k=Object.keys(db.users).find(k=>k.toLowerCase()==u.toLowerCase());if(!k||db.users[k].pw!==hs(p))return m('Wrong username or password');return fin_(k)}fin_(u)}
 function fin_(u){db.s=u;sv();me=db.users[u];me.name=u;me.mis=me.mis||{};daily();enter()}
 function enter(){hubStart();initDemo();musPlay(db.set.track>=0?db.set.track:-1);menu()}
 function daily(){const d=new Date().toDateString();if(me.mday!=d){me.mday=d;me.mis={};me.mc={}}sv()}
