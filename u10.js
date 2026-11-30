@@ -17,7 +17,7 @@ setInterval(()=>{if(!(G&&G.M&&G.M.rec&&!G.over)){tm.hidden=true;return}tm.hidden
 const confetti=()=>{const w=document.createElement('div');w.className='cf10';for(let i=0;i<40;i++){const d=document.createElement('i');d.style.cssText='left:'+Math.random()*100+'%;background:hsl('+Math.random()*360+',90%,60%);animation-delay:'+Math.random()*.8+'s;animation-duration:'+(1.6+Math.random()*1.4)+'s';w.appendChild(d)}document.body.appendChild(w);setTimeout(()=>w.remove(),3600)};
 const _results=results;results=function(w){const g=G,lp=g&&g.players[g.lid],rec=g&&g.M&&g.M.rec&&lp&&!g.spec;_results(w);if(!rec)return;
 const ok=lp.k=='f',t=g.rt||0;me.rtn=(me.rtn||0)+1;let pb=0;
-if(ok&&t>2&&(!me.rt||t<me.rt)){me.rt=+t.toFixed(2);pb=1;me.rth=(me.rth||[]).concat([{t:me.rt,d:Date.now()}]).slice(-5)}
+if(ok&&t>0&&(!me.rt||t<me.rt)){me.rt=+t.toFixed(2);pb=1;me.rth=(me.rth||[]).concat([{t:me.rt,d:Date.now()}]).slice(-5)}
 sv();try{hubHi()}catch(e){}
 const rank=ok?lbRows().findIndex(r=>r.n.toLowerCase()==me.name.toLowerCase())+1:0;
 $('rT').textContent=!ok?'Time is up':pb?'New Record!':'Finished';
