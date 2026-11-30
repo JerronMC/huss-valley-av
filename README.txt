@@ -1,5 +1,5 @@
-HUSS VALLEY v6 (Update 6) - deploy on GitHub Pages
-1. Upload ALL files in this folder to the repo ROOT (index.html, style.css, core.js, game.js, ui.js, u4.js, u5.js, u6.js, manifest.json).
+HUSS VALLEY v7 (Update 7) - deploy on GitHub Pages
+1. Upload ALL files in this folder to the repo ROOT (index.html, style.css, core.js, game.js, ui.js, u4.js, u5.js, u6.js, u7.js, manifest.json).
 2. Settings > Pages > Deploy from branch > main / root.
 3. Open https://USER.github.io/REPO/ on a phone (landscape). Tap once for fullscreen.
 Needs internet (three.js + PeerJS from cdnjs). No Firebase / Supabase / own server.
@@ -10,3 +10,6 @@ Admin accounts: Jerron, Jimuel.
 Update 4: fixed joystick, dash-only, host list (Live+Hosts tab), follow/like profiles, upgrades, titles, name colors, customize controls (Settings), 10 emotes + quick chat + speech bubbles, ping-based hitbox, bot difficulty, new modes/maps, Users-only and Bot Fight options, more admin tools. Live/host links use STUN+TURN so they work across different networks.
 
 Update 6: fixed the Shop jumping back to the top after every purchase (scroll position is now kept). All files bumped to v6.
+
+Update 7: Admin ban system (ban <user> <10m|2h|3d|1w|1mo|1y|perm> [reason], unban, banlist, bancheck + Ban manager card with minutes/hours/days/weeks/months/years/permanent and a Ban list with Unban buttons). 74 new shop items (skins, shirts, 18 hats, auras, name colors, titles) with filter chips. 16 new game modes. 95 admin buttons + 28 new admin commands. 57 new settings (Settings > More settings). Menus are smaller by default (Settings > Display > Menu size). Result card scrolls instead of getting cut off.
+Bans reach a player when they are online (the first player online hosts the hub). A banned phone stays blocked until the ban ends or an admin unbans.
