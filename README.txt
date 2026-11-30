@@ -13,3 +13,5 @@ Update 6: fixed the Shop jumping back to the top after every purchase (scroll po
 
 Update 7: Admin ban system (ban <user> <10m|2h|3d|1w|1mo|1y|perm> [reason], unban, banlist, bancheck + Ban manager card with minutes/hours/days/weeks/months/years/permanent and a Ban list with Unban buttons). 74 new shop items (skins, shirts, 18 hats, auras, name colors, titles) with filter chips. 16 new game modes. 95 admin buttons + 28 new admin commands. 57 new settings (Settings > More settings). Menus are smaller by default (Settings > Display > Menu size). Result card scrolls instead of getting cut off.
 Bans reach a player when they are online (the first player online hosts the hub). A banned phone stays blocked until the ban ends or an admin unbans.
+
+Update 8: Code Redeem (expiration in seconds/minutes/hours/days/months/years) (Play tab) and Admin Code Create (Admin tab): pick rewards (gems, diamonds, coins, discount, levels, XP, VIP, Premium), expiration (never/1 day/1 month/1 year) and a message. Codes sync over the hub like bans. Each account can use a code once. Added Log out button (Settings and ban screen). Upload u8.js too.

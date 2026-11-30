@@ -73,7 +73,7 @@ const abn=n=>{const k=String(n).toLowerCase(),b=bans()[k];if(!b)return null;if(b
 const dev=()=>{try{const d=JSON.parse(localStorage.getItem('hv_devban')||'null');if(d&&(!d.until||d.until>Date.now()))return d;if(d)localStorage.removeItem('hv_devban')}catch(e){}return null};
 const ov=document.createElement('div');ov.id='ban7';ov.hidden=true;document.body.appendChild(ov);let bt=0;
 function hideB(){ov.hidden=true;clearInterval(bt);bt=0}
-function showB(b){const draw=()=>{if(b.until&&b.until<Date.now()){hideB();enf();return}ov.innerHTML='<div class="card"><h2>'+ic('shield',22)+' You are banned</h2><p>Reason: '+esc7(b.why||'No reason given')+'</p><p>Banned by: '+esc7(b.by||'Admin')+'</p><p><b>'+(b.until?'Time left: '+fl(b.until):'This ban is permanent')+'</b></p>'+(b.until?'<small>Ends '+esc7(new Date(b.until).toLocaleString())+'</small>':'')+'</div>'};
+function showB(b){const draw=()=>{if(b.until&&b.until<Date.now()){hideB();enf();return}ov.innerHTML='<div class="card"><h2>'+ic('shield',22)+' You are banned</h2><p>Reason: '+esc7(b.why||'No reason given')+'</p><p>Banned by: '+esc7(b.by||'Admin')+'</p><p><b>'+(b.until?'Time left: '+fl(b.until):'This ban is permanent')+'</b></p>'+(b.until?'<small>Ends '+esc7(new Date(b.until).toLocaleString())+'</small>':'')+'<div class="row2"><button id="bLogout7">Log out</button></div></div>';const lo=document.getElementById('bLogout7');if(lo)lo.onclick=()=>{try{db.s=null;sv()}catch(e){}location.reload()}};
 draw();ov.hidden=false;if(!bt)bt=setInterval(draw,1000);try{if(typeof G!='undefined'&&G||typeof L!='undefined'&&L)leave()}catch(e){}}
 function enf(){const b=(me&&abn(me.name))||dev();if(b){if(!isAdm(me&&me.name))showB(b);else hideB()}else hideB()}
 setInterval(enf,4000);
