@@ -9,7 +9,7 @@ const sv=()=>{try{const s=JSON.stringify(db);localStorage.setItem('hv_db',s);loc
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const hs=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return''+h};
 const ADMINS=['jerron','jimuel'],isAdm=n=>ADMINS.includes(String(n).toLowerCase());
-const fixU=u=>{const d={pw:'',xp:0,coins:500,gems:20,dia:5,w:0,l:0,m:0,c:0,x:0,rv:0,bio:'',pic:null,av:{sk:0,sh:0,hat:0,au:0},own:['sk0','sk1','sk2','sh0','sh1','h0','a0'],fr:[],disc:0,vip:0,prem:0,mis:{},mc:{},mday:'',dly:'',streak:0,refd:{},pend:null,mute:0};for(const k in d)if(u[k]===undefined)u[k]=d[k];return u};
+const fixU=u=>{const d={pw:'',xp:0,coins:500,gems:20,dia:5,w:0,l:0,m:0,c:0,x:0,rv:0,bio:'',pic:null,av:{sk:0,sh:0,hat:0,au:0},own:['sk0','sk1','sk2','sh0','sh1','h0','a0'],fr:[],disc:0,vip:0,prem:0,mis:{},mc:{},mday:'',dly:'',streak:0,refd:{},pend:null,mute:0,fol:[],fers:[],likes:0,lk:[],up:{sp:0,st:0,dc:0},ttl:'',ncol:''};for(const k in d)if(u[k]===undefined)u[k]=d[k];return u};
 Object.values(db.users).forEach(fixU);
 const lvl=x=>Math.floor(Math.sqrt(x/50))+1;
 // ---------- icons (inline SVG, no emoji) ----------
@@ -43,6 +43,7 @@ const CU={c:'coin',g:'gem',d:'dia'},CK={c:'coins',g:'gems',d:'dia'};
 // ---------- game modes (8) ----------
 const MODES=[{id:'classic',n:'Classic Crossing',d:'Runners reach the gold finish zone. Chasers hunt.',T:240,ic:'flag'},{id:'survive',n:'Last Survivor',d:'No finish line. Outlast the clock.',T:150,nofin:1,ic:'shield'},{id:'infect',n:'Infection',d:'Caught runners turn into chasers.',T:200,infect:1,ic:'bio'},{id:'duel',n:'1v1 Duel',d:'One runner. One chaser. Pure skill.',T:120,size:'1v1',ic:'users'},
 {id:'speed',n:'Speed Run',d:'Everything is faster. Short clock.',T:120,spd:1.3,ic:'bolt'},{id:'night',n:'Night Hunt',d:'Darkness falls. Stay sharp.',T:200,ev:'night',ic:'moon'},{id:'blood',n:'Blood Moon',d:'Red night. Chasers are faster.',T:200,ev:'blood',csp:1.1,ic:'skull'},{id:'rush',n:'Revive Rush',d:'Fast revives, long down time, team play.',T:240,rev:1.2,dn:40,ic:'med'}];
+MODES.push({id:'blitz',n:'Blitz',d:'1.5x speed, 90 seconds. Chaos.',T:90,spd:1.5,ic:'bolt'},{id:'marathon',n:'Marathon',d:'Long clock, steady pace, survive.',T:360,nofin:1,spd:.95,ic:'flag'},{id:'ghost',n:'Ghost Night',d:'Dark and silent. Survive the night.',T:180,nofin:1,ev:'night',ic:'moon'},{id:'plague',n:'Plague Moon',d:'Infection under a blood moon.',T:200,infect:1,ev:'blood',csp:1.1,ic:'skull'},{id:'duel2',n:'2v2 Clash',d:'Two runners vs two chasers.',T:150,size:'2v2',ic:'users'},{id:'botfight',n:'Bot Fight',d:'Watch bots battle. You spectate.',T:150,size:'3v3',botfight:1,ic:'eye'});
 const EVENTS=['none','rain','radioactive','night','blood','snow','storm'];
 // ---------- missions ----------
 const MIS=[{id:'m1',n:'Play 3 matches',s:'m',g:3,r:{c:150}},{id:'m2',n:'Win a match',s:'w',g:1,r:{c:200,g:2}},{id:'m3',n:'Catch 5 runners',s:'c',g:5,r:{c:200}},{id:'m4',n:'Reach the finish 3 times',s:'x',g:3,r:{c:250,g:3}},{id:'m5',n:'Revive 2 teammates',s:'rv',g:2,r:{c:200,d:2}},{id:'m6',n:'Use dash 15 times',s:'ds',g:15,r:{c:100}},{id:'m7',n:'Play 8 matches',s:'m',g:8,r:{g:8,d:3}},{id:'m8',n:'Send 5 chat messages',s:'ch',g:5,r:{c:80}}];

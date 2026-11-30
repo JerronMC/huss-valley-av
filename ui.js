@@ -1,6 +1,6 @@
 'use strict';
 // ===== HUSS VALLEY v3 - menu, social hub (PeerJS), shop, missions, admin =====
-let PS={size:'3v3',role:'R',theme:0,ev:'none'},selMode='classic',tab='play',hub=null,hubConn=null,online=[],liveL=[],gchat=[],hubTries=0,chatTab='global',dmWith=null,found=null;
+let PS={size:'3v3',role:'R',theme:0,ev:'none'},selMode='classic',tab='play',hub=null,hubConn=null,online=[],liveL=[],hostL=[],gchat=[],hubTries=0,chatTab='global',dmWith=null,found=null;
 const show=id=>{['auth','menu','lobby','res'].forEach(k=>$(k).hidden=k!==id);$('hud').hidden=id!==null;if(id!==null)$('hud').hidden=true;else $('hud').hidden=false;document.body.classList.toggle('inmenu',id=='menu'||id=='auth')};
 function fs(){try{const e=document.documentElement;if(!document.fullscreenElement){const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}
 addEventListener('click',fs);addEventListener('touchend',fs);addEventListener('click',e=>{if(e.target.closest('button'))sfx('click')});
@@ -40,7 +40,7 @@ function pMis(P){hdr(P,'Daily Missions','target');MIS.forEach(m=>{const v=Math.m
 function dailyModal(){const s=me.streak=(me.dly&&new Date(Date.now()-864e5).toDateString()==me.dly)?me.streak+1:1,r={c:100*Math.min(s,7),g:s%7==0?10:0,d:s%3==0?1:0};me.dly=new Date().toDateString();for(const k in r)me[CK[k]]+=r[k];sv();top_();modal('<h2>'+ic('gift',24)+' Daily reward</h2><p>Day '+s+' streak</p><p>'+Object.keys(r).filter(k=>r[k]).map(k=>cur(k,r[k])).join(' ')+'</p><button class="pri" id="mc">Collect</button>',()=>{})}
 function modal(h,cb){$('modal').innerHTML='<div class="card mbox">'+h+'</div>';$('modal').hidden=false;const c=$('mc');if(c)c.onclick=()=>{$('modal').hidden=true;cb&&cb()};$('modal').onclick=e=>{if(e.target==$('modal'))$('modal').hidden=true}}
 // ---------- leaderboard ----------
-function everyone(){const m={};Object.entries(db.users).forEach(([n,u])=>m[n.toLowerCase()]={n,xp:u.xp,w:u.w,c:u.c,x:u.x,u,av:u.av});online.forEach(o=>{const k=o.n.toLowerCase();if(!m[k])m[k]={n:o.n,xp:o.xp,w:o.w,c:o.c,x:o.x,av:o.av,on:1};else m[k].on=1});return Object.values(m)}
+function everyone(){const m={};Object.entries(db.users).forEach(([n,u])=>m[n.toLowerCase()]={n,xp:u.xp,w:u.w,c:u.c,x:u.x,u,av:u.av});online.forEach(o=>{const k=o.n.toLowerCase();if(!m[k])m[k]={n:o.n,xp:o.xp,w:o.w,c:o.c,x:o.x,av:o.av,on:1,ex:o};else m[k].on=1});return Object.values(m)}
 let lbK='xp';function pLb(P){hdr(P,'Leaderboards','trophy');const t=E('div','tabs');[['xp','Level'],['w','Wins'],['c','Catches'],['x','Finishes']].forEach(([k,n])=>{const b=E('button',k==lbK?'on':'',n);b.onclick=()=>{lbK=k;tabGo('lb')};t.appendChild(b)});P.appendChild(t);
 everyone().sort((a,b)=>b[lbK]-a[lbK]).slice(0,30).forEach((e,i)=>{P.appendChild(E('div','card rowl','<b class="rk">'+(i+1)+'</b>'+pfp(e.u||{av:e.av},34)+'<span class="nm">'+esc(e.n)+(e.on?' <i class="dot"></i>':'')+'</span><b>'+(lbK=='xp'?'Lv '+lvl(e.xp):e[lbK])+'</b>'))});P.appendChild(E('small','','Shows accounts on this device and players currently online.'))}
 // ---------- people / friends ----------
@@ -57,7 +57,7 @@ const go=()=>{const m=$('ci').value.trim();if(!m||me.mute)return;$('ci').value='
 let chatRedraw=null;function dmAdd(w,from,m){const k=me.name+'|'+w;(db.dm[k]=db.dm[k]||[]).push([from,m]);if(db.dm[k].length>100)db.dm[k].shift();sv()}
 // ---------- live ----------
 function pLive(P){hdr(P,'Live Streams','live');P.appendChild(E('small','','Hosts can go live from the pause menu. Viewers watch the match and can chat.'));if(!liveL.length)P.appendChild(E('div','card','<small>No live matches right now.</small>'));liveL.forEach(l=>{const c=E('div','card rowl','<span class="nm"><b>'+esc(l.n)+'</b> is live<small>'+esc(l.mode||'Match')+' - '+l.sp+' watching</small></span><button class="pri">'+ic('eye',16)+' Watch</button>');c.querySelector('button').onclick=()=>watch(l.code);P.appendChild(c)})}
-async function watch(code){show('lobby');srch={c:0};lobbyUI({title:'Joining stream...',l:[]},0);if(!(await joinTo(code,1))){lobbyUI({title:'Stream unavailable. Leave and retry.',l:[]},0)}}
+async function watch(code){show('lobby');srch={c:0};lobbyUI({title:'Joining stream...',l:[]},0);let ok=await joinTo(code,1);if(!ok)ok=await joinTo(code,1);if(!ok){lobbyUI({title:'Stream ended or host left. Leave and pick another live.',l:[]},0)}}
 // ---------- audio library ----------
 function pAud(P){hdr(P,'Audio Library','music');P.appendChild(E('div','card','<label>Music volume <input type="range" id="vm" min="0" max="1" step=".05" value="'+db.set.mus+'"></label><label>Effects volume <input type="range" id="vs" min="0" max="1" step=".05" value="'+db.set.sfx+'"></label>'));$('vm').oninput=e=>{db.set.mus=+e.target.value;sv();A()};$('vs').oninput=e=>{db.set.sfx=+e.target.value;sv();A();sfx('coin')};
 const l=[{n:'Off'}].concat(TRK,own.map(o=>({n:o.n})));l.forEach((t,i)=>{const id=i==0?-1:i<=TRK.length?i-1:100+(i-1-TRK.length),on=db.set.track==id,c=E('div','card rowl','<span class="nm">'+ic(i?'music':'vol',18)+' '+esc(t.n)+'<small>'+(t.b?t.b+' BPM':'')+'</small></span><button class="'+(on?'pri':'')+'">'+(on?'Playing':'Play')+'</button>');c.querySelector('button').onclick=()=>{db.set.track=id;sv();musPlay(id);tabGo('aud')};P.appendChild(c)});
@@ -101,28 +101,31 @@ else if(C.c=='invite'&&tgt(C)&&!local&&C.code){modal('<h2>'+ic('shield',22)+' Ad
 else if(tgt(C)&&!local){sv();top_();toast('Admin '+C.from+' updated your account')}}
 // ---------- social hub (free PeerJS cloud, no own server, no Firebase/Supabase) ----------
 const HUB='hv3-hub-global',hubOk=()=>!!(hub||hubConn&&hubConn.open),users=new Map();
-function hubStart(){if(hub||hubConn||typeof Peer=='undefined')return;try{const p=new Peer(HUB);let up=0;p.on('open',()=>{up=1;hub=p;hubTries=0;hubLoop();hubHi();pend()});p.on('connection',c=>{c.on('data',d=>hubIn(c,d));c.on('close',()=>{for(const[k,v]of users)if(v.c==c)users.delete(k);bcastWho()})});
+function hubStart(){if(hub||hubConn||typeof Peer=='undefined')return;try{const p=new Peer(HUB,PCFG);let up=0;p.on('open',()=>{up=1;hub=p;hubTries=0;hubLoop();hubHi();pend()});p.on('connection',c=>{c.on('data',d=>hubIn(c,d));c.on('close',()=>{for(const[k,v]of users)if(v.c==c)users.delete(k);bcastWho()})});
 p.on('error',e=>{if(up)return;try{p.destroy()}catch(x){}hubJoin()});setTimeout(()=>{if(!up){try{p.destroy()}catch(x){}}},9000)}catch(e){hubJoin()}}
-function hubJoin(){const p=new Peer(),c0=()=>{hubConn=null;setTimeout(()=>{if(!hub&&!hubConn)hubStart()},5000+R_()*4000)};p.on('error',c0);p.on('open',()=>{const c=p.connect(HUB);c.on('open',()=>{hubConn=c;hubHi();pend()});c.on('data',d=>onHub(d));c.on('close',()=>{hubConn=null;try{p.destroy()}catch(e){}c0()});c.on('error',c0)});setTimeout(()=>{if(!hubConn){try{p.destroy()}catch(e){}c0()}},9000)}
+function hubJoin(){const p=new Peer(undefined,PCFG),c0=()=>{hubConn=null;setTimeout(()=>{if(!hub&&!hubConn)hubStart()},5000+R_()*4000)};p.on('error',c0);p.on('open',()=>{const c=p.connect(HUB);c.on('open',()=>{hubConn=c;hubHi();pend()});c.on('data',d=>onHub(d));c.on('close',()=>{hubConn=null;try{p.destroy()}catch(e){}c0()});c.on('error',c0)});setTimeout(()=>{if(!hubConn){try{p.destroy()}catch(e){}c0()}},9000)}
 function hubSend(m){if(!me)return;m.n=me.name;if(hub)hubIn({self:1},m);else if(hubConn&&hubConn.open)hubConn.send(m)}
-const sumU=()=>({n:me.name,xp:me.xp,w:me.w,c:me.c,x:me.x,av:me.av,vip:me.vip});
+const sumU=()=>({n:me.name,xp:me.xp,w:me.w,c:me.c,x:me.x,av:me.av,vip:me.vip,fers:me.fers.length,fol:me.fol.length,likes:me.likes});
 function hubHi(){if(me)hubSend({t:'hi',u:sumU()})}
 setInterval(()=>{if(me&&hubOk())hubHi()},20000);
 function hubLoop(){setInterval(bcastWho,4000)}
 function toAll(m){onHub(m);users.forEach(v=>v.c&&v.c.open&&v.c.send(m))}
 function toUser(n,m){const u=[...users.values()].find(v=>v.u.n.toLowerCase()==String(n).toLowerCase());if(u&&u.c&&u.c.open)u.c.send(m);else if(me&&n.toLowerCase()==me.name.toLowerCase())onHub(m)}
-function bcastWho(){const l=[...users.values()].map(v=>v.u),lv=[...liveM.values()];toAll({t:'who',l,lv})}
-const liveM=new Map();
+function bcastWho(){const l=[...users.values()].map(v=>v.u),lv=[...liveM.values()];toAll({t:'who',l,lv,hs:[...hostM.values()].filter(h=>Date.now()-h.ts<16000)})}
+const liveM=new Map(),hostM=new Map();
 function hubIn(c,m){if(!m||typeof m!='object')return;const n=String(m.n||'').slice(0,14);
 if(m.t=='hi'){users.set(n.toLowerCase(),{u:m.u,c:c.self?null:c});if(c.self)users.get(n.toLowerCase()).u=m.u;bcastWho()}
 else if(m.t=='g'){toAll({t:'g',n,m:String(m.m).slice(0,120),v:(users.get(n.toLowerCase())||{u:{}}).u.vip})}
-else if(m.t=='dm'||m.t=='fr'||m.t=='ref'||m.t=='inv'){m.from=n;toUser(m.to,m)}
+else if(m.t=='dm'||m.t=='fr'||m.t=='ref'||m.t=='inv'||m.t=='fol'||m.t=='lik'){m.from=n;toUser(m.to,m)}
 else if(m.t=='live'){if(m.on)liveM.set(n,{n,code:m.code,mode:m.mode,sp:m.sp});else liveM.delete(n);bcastWho()}
+else if(m.t=='host'){if(m.on)hostM.set(n,{n,code:m.code,mode:m.mode,cur:m.cur,max:m.max,fill:m.fill,ts:Date.now()});else hostM.delete(n);bcastWho()}
 else if(m.t=='adm'){if(isAdm(n)){m.from=n;toAll(m)}}}
-function onHub(d){if(!me||!d)return;if(d.t=='who'){online=d.l||[];liveL=d.lv||[];if(tab=='live'&&!$('menu').hidden&&0)tabGo('live')}
+function onHub(d){if(!me||!d)return;if(d.t=='who'){online=d.l||[];liveL=d.lv||[];hostL=d.hs||[];if(tab=='live'&&!$('menu').hidden&&0)tabGo('live')}
 else if(d.t=='g'){gchat.push([d.n,d.m,d.v]);if(gchat.length>80)gchat.shift();if(chatRedraw&&tab=='chat'&&chatTab=='global')chatRedraw();if(d.n!=me.name)sfx('msg')}
 else if(d.t=='dm'){dmAdd(d.from,d.from,d.m);if(tab=='chat'&&chatTab=='dm')chatRedraw&&chatRedraw();toast(d.from+': '+d.m.slice(0,30))}
 else if(d.t=='fr'){if(!me.fr.includes(d.from)){me.fr.push(d.from);sv();toast(d.from+' added you')}}
+else if(d.t=='fol'){if(d.on){if(!me.fers.includes(d.from)){me.fers.push(d.from);toast(d.from+' followed you')}}else me.fers=me.fers.filter(x=>x!=d.from);sv()}
+else if(d.t=='lik'){me.likes++;sv();toast(d.from+' liked your profile')}
 else if(d.t=='ref'){refGive(d.from)}
 else if(d.t=='inv'){modal('<h2>'+ic('users',22)+' Duel invite</h2><p>'+esc(d.from)+' challenged you.</p><button class="pri" id="mc">Accept</button>',async()=>{show('lobby');if(!(await joinTo(d.code)))lobbyUI({title:'Room unavailable',l:[]},0)})}
 else if(d.t=='adm')applyAdm(d,0)}
