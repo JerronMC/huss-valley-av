@@ -94,3 +94,9 @@ input,select,textarea{touch-action:manipulation;-webkit-user-select:text!importa
 .ann .ab{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.85);transform-origin:left;animation:annBar linear both}
 @keyframes annIn{from{transform:translateY(-120%) scale(.9);opacity:0}to{transform:none;opacity:1}}@keyframes annOut{to{transform:translateY(-120%);opacity:0}}
 @keyframes annPulse{50%{transform:scale(1.12)}}@keyframes annBar{to{transform:scaleX(0)}}
+
+/* ===== Update 10 ===== */
+#rec10{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translateX(-50%);z-index:60;text-align:center;padding:6px 18px;border-radius:14px;background:rgba(8,12,24,.72);border:1px solid rgba(253,224,71,.5);pointer-events:none;box-shadow:0 0 18px rgba(253,224,71,.25)}
+#rec10 small{display:block;font-size:9px;letter-spacing:2px;color:#fde68a}#rec10 b{font:800 26px/1 ui-monospace,monospace;color:#fff;font-variant-numeric:tabular-nums}
+.cf10{position:fixed;inset:0;z-index:99998;pointer-events:none;overflow:hidden}.cf10 i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:cf10 2s linear forwards}
+@keyframes cf10{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}

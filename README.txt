@@ -1,5 +1,5 @@
-HUSS VALLEY v9 (Update 9) - deploy on GitHub Pages
-1. Upload ALL files in this folder to the repo ROOT (index.html, style.css, core.js, game.js, ui.js, u4.js, u5.js, u6.js, u7.js, u8.js, u9.js, manifest.json).
+HUSS VALLEY v10 (Update 10) - deploy on GitHub Pages
+1. Upload ALL files in this folder to the repo ROOT (index.html, style.css, core.js, game.js, ui.js, u4.js, u5.js, u6.js, u7.js, u8.js, u9.js, u10.js, manifest.json).
 2. Settings > Pages > Deploy from branch > main / root.
 3. Open https://USER.github.io/REPO/ on a phone (landscape). Tap once for fullscreen.
 Needs internet (three.js + PeerJS from cdnjs). No Firebase / Supabase / own server.
@@ -24,3 +24,7 @@ Fix: backspace/delete in all text boxes (fallback handler). Fix: Code Redeem aut
 Announce: animated banner with queue, sound, progress bar. Use: announce text | announce !w text (warning) | !e (event) | !g (gold).
 Rematch + New game buttons on the result card for solo/bot matches. Profile picture (small thumbnail) and name color now reach other players via the hub.
 Admin terminal: clear, help, history, users, codes, time, uptime. Settings: touch button size, vibration. 16 new shop skins/shirts, 5 new modes.
+
+Update 10 (u10.js - upload it too):
+Speed Record mode: Play tab > Speed Record > Start. You spawn alone, the timer starts at GO, reach the gold finish; your time is shown, saved as your best, and ranked in Leaderboards > Speed Record (accounts on the phone + players online). Retry button on the result card.
+New: 8 character figures (Chibi, Bulky, Slim, Robot, Giant Head, Long Arms, Knight, Alien), 8 faces, 30 hats, 16 skins, 16 shirts, 72 name colors, 60 titles, 15 maps, 5 modes, 14 quick chats, 40 bot names + random bot designs (figure/face/hat), 12 UI themes + corner style (Settings > Update 10 look).
